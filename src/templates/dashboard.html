@@ -1,0 +1,263 @@
+{% extends "base.html" %} {% block content %}
+<div
+  style="
+    max-width: 700px;
+    margin: 2em auto;
+    background: #fff;
+    border-radius: 18px;
+    box-shadow: 0 4px 32px rgba(80, 60, 160, 0.1);
+    padding: 2.5em 2em 2em 2em;
+  "
+>
+  <div
+    style="
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 2em;
+    "
+  >
+    <div>
+      <h2
+        style="
+          margin: 0;
+          font-size: 2em;
+          font-weight: bold;
+          background: linear-gradient(90deg, #6a5af9 0%, #f857a6 100%);
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+        "
+      >
+        Dashboard
+      </h2>
+      <div style="margin-top: 0.5em; color: #4f3ca7; font-size: 1.1em">
+        Your Referral Code:
+        <span class="code" style="font-weight: bold; letter-spacing: 2px"
+          >{{ referral_code }}</span
+        >
+        <button
+          onclick="navigator.clipboard.writeText('{{ referral_code }}')"
+          style="
+            margin-left: 0.5em;
+            background: #f857a6;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            padding: 0.2em 0.8em;
+            font-size: 0.95em;
+            cursor: pointer;
+          "
+        >
+          Copy
+        </button>
+      </div>
+    </div>
+    <div
+      style="
+        background: #f5f5fa;
+        color: #6a5af9;
+        font-weight: bold;
+        border-radius: 50px;
+        padding: 0.7em 1.5em;
+        font-size: 1.1em;
+        box-shadow: 0 2px 8px rgba(80, 60, 160, 0.07);
+      "
+    >
+      Total Referrals:
+      <span style="color: #f857a6">{{ referrals|length }}</span>
+    </div>
+  </div>
+  <h3 style="color: #4f3ca7; margin-bottom: 1em">Your Referrals</h3>
+  <div style="overflow-x: auto; margin-bottom: 2em">
+    <table
+      style="
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+        background: #fafaff;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 2px 16px rgba(0, 0, 0, 0.08);
+      "
+    >
+      <thead
+        style="background: linear-gradient(90deg, #6a5af9 0%, #f857a6 100%)"
+      >
+        <tr>
+          <th
+            style="
+              padding: 1em;
+              text-align: left;
+              color: #fff;
+              font-size: 1.1em;
+              border-bottom: 2px solid #e0e0e0;
+            "
+          >
+            Avatar
+          </th>
+          <th
+            style="
+              padding: 1em;
+              text-align: left;
+              color: #fff;
+              font-size: 1.1em;
+              border-bottom: 2px solid #e0e0e0;
+            "
+          >
+            Username
+          </th>
+          <th
+            style="
+              padding: 1em;
+              text-align: left;
+              color: #fff;
+              font-size: 1.1em;
+              border-bottom: 2px solid #e0e0e0;
+            "
+          >
+            Email
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for referral in referrals %} {% set bg = '#fff' if loop.index0 % 2 ==
+        0 else '#f5f5fa' %}
+        <tr style="background: {{ bg }}; transition:background 0.2s;">
+          <td style="padding: 0.9em 1em; border-bottom: 1px solid #ececec">
+            <div
+              style="
+                width: 36px;
+                height: 36px;
+                background: #e3e3f7;
+                color: #6a5af9;
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-weight: bold;
+                font-size: 1.1em;
+              "
+            >
+              {{ referral.username[0]|upper }}
+            </div>
+          </td>
+          <td
+            style="
+              padding: 0.9em 1em;
+              border-bottom: 1px solid #ececec;
+              font-weight: 500;
+            "
+          >
+            {{ referral.username }}
+          </td>
+          <td style="padding: 0.9em 1em; border-bottom: 1px solid #ececec">
+            {{ referral.email }}
+          </td>
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="3" style="padding: 1em; text-align: center; color: #aaa">
+            No referrals yet
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% if signed_up_users|length > 0 %}
+  <h3 style="color: #4f3ca7; margin-bottom: 1em; margin-top: 2em">
+    Users Who Signed Up Using Your Referral Link
+  </h3>
+  <div style="overflow-x: auto">
+    <table
+      style="
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+        background: #fafaff;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 2px 16px rgba(0, 0, 0, 0.08);
+      "
+    >
+      <thead
+        style="background: linear-gradient(90deg, #6a5af9 0%, #f857a6 100%)"
+      >
+        <tr>
+          <th
+            style="
+              padding: 1em;
+              text-align: left;
+              color: #fff;
+              font-size: 1.1em;
+              border-bottom: 2px solid #e0e0e0;
+            "
+          >
+            Avatar
+          </th>
+          <th
+            style="
+              padding: 1em;
+              text-align: left;
+              color: #fff;
+              font-size: 1.1em;
+              border-bottom: 2px solid #e0e0e0;
+            "
+          >
+            Username
+          </th>
+          <th
+            style="
+              padding: 1em;
+              text-align: left;
+              color: #fff;
+              font-size: 1.1em;
+              border-bottom: 2px solid #e0e0e0;
+            "
+          >
+            Email
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for user in signed_up_users %} {% set bg = '#fff' if loop.index0 % 2
+        == 0 else '#f5f5fa' %}
+        <tr style="background: {{ bg }}; transition:background 0.2s;">
+          <td style="padding: 0.9em 1em; border-bottom: 1px solid #ececec">
+            <div
+              style="
+                width: 36px;
+                height: 36px;
+                background: #e3e3f7;
+                color: #6a5af9;
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-weight: bold;
+                font-size: 1.1em;
+              "
+            >
+              {{ user.username[0]|upper }}
+            </div>
+          </td>
+          <td
+            style="
+              padding: 0.9em 1em;
+              border-bottom: 1px solid #ececec;
+              font-weight: 500;
+            "
+          >
+            {{ user.username }}
+          </td>
+          <td style="padding: 0.9em 1em; border-bottom: 1px solid #ececec">
+            {{ user.email }}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

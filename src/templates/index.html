@@ -1,0 +1,84 @@
+{% extends "base.html" %} {% block content %}
+<div class="login-container">
+  <h2>Programa de Referidos</h2>
+  {% with messages = get_flashed_messages(with_categories=true) %} {% if
+  messages %} {% for category, message in messages %}
+  <div class="alert {{ category }}">{{ message }}</div>
+  {% endfor %} {% endif %} {% endwith %} {% if user %}
+  <div class="user-info">
+    <h2>¡Bienvenido, {{ user.email }}!</h2>
+    <p>Tu enlace de referido único es:</p>
+    <div class="referral-box">
+      <input
+        type="text"
+        id="referral-link"
+        value="{{ request.url_root }}ref/{{ user.referral_code }}"
+        readonly
+      />
+      <button onclick="copyLink()">Copiar</button>
+    </div>
+    <h3>Tus Puntos: <mark>{{ user.points }}</mark></h3>
+    <p>
+      Comparte este enlace con tus amigos. Cuando se registren, ¡recibirás 10
+      puntos!
+    </p>
+  </div>
+  {% else %}
+  <div class="registration-form">
+    <h1>Register to get your referral link</h1>
+    <form id="register-form" autocomplete="off">
+      <label for="username">Username</label>
+      <input
+        type="text"
+        id="username"
+        name="username"
+        placeholder="Your username"
+        required
+      />
+      <label for="password">Password</label>
+      <input
+        type="password"
+        id="password"
+        name="password"
+        placeholder="Your password"
+        required
+      />
+      <button type="submit">Register</button>
+    </form>
+    <div id="referral-url" style="margin-top: 1em"></div>
+  </div>
+  <script>
+    function copyLink() {
+      const linkInput = document.getElementById("referral-link");
+      linkInput.select();
+      linkInput.setSelectionRange(0, 99999);
+      try {
+        document.execCommand("copy");
+        alert("¡Enlace copiado al portapapeles!");
+      } catch (err) {
+        alert("No se pudo copiar el enlace. Por favor, cópialo manualmente.");
+      }
+    }
+    document.getElementById("register-form").onsubmit = async function (e) {
+      e.preventDefault();
+      const username = this.username.value;
+      const password = this.password.value;
+      const res = await fetch("/register", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ username, password }),
+      });
+      const data = await res.json();
+      if (data.url) {
+        document.getElementById(
+          "referral-url"
+        ).innerHTML = `<b>Your referral link:</b> <a href="${data.url}" target="_blank">${data.url}</a>`;
+      } else {
+        document.getElementById("referral-url").innerText =
+          data.error || "Registration failed";
+      }
+    };
+  </script>
+  {% endif %}
+</div>
+{% endblock %}

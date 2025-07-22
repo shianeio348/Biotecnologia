@@ -1,0 +1,280 @@
+{% extends "base.html" %} {% block content %}
+<div
+  class="header-section"
+  style="
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-top: 2em;
+    text-align: center;
+  "
+>
+  <img
+    src="/static/images/icons/casino-cards.jpg"
+    alt="Casino Cards"
+    style="width: 48px; height: 48px; margin-bottom: 1em"
+  />
+  <h1
+    style="
+      color: #ffd600;
+      font-weight: bold;
+      font-size: 2em;
+      margin-bottom: 0.5em;
+    "
+  >
+    EMPEZÁ A GANAR!
+  </h1>
+  <p style="color: #fff; font-size: 1.1em; margin-bottom: 2em">
+    Iniciá sesión para acceder a tu panel de referidos y ver tus ganancias.<br />
+    ¡No pierdas la oportunidad de ganar recompensas!
+  </p>
+</div>
+<div
+  style="
+    max-width: 400px;
+    margin: 2em auto 0 auto;
+    background: #2d234d;
+    border-radius: 12px;
+    box-shadow: 0 2px 16px rgba(0, 0, 0, 0.18);
+  "
+>
+  <div
+    style="
+      background: #3a2e5c;
+      border-radius: 8px 8px 0 0;
+      padding: 1em 1.5em;
+      display: flex;
+      align-items: center;
+    "
+  >
+    <span
+      style="
+        background: #ffd600;
+        border-radius: 50%;
+        width: 24px;
+        height: 24px;
+        display: inline-block;
+        margin-right: 0.75em;
+      "
+    ></span>
+    <span style="color: #ffd600; font-weight: bold; font-size: 1.1em"
+      >Login to your account</span
+    >
+  </div>
+  <div style="padding: 1.5em 1.5em 1em 1.5em">
+    <form method="POST" action="/login">
+      {{ form.hidden_tag() }}
+      <div style="margin-bottom: 0.75em">
+        {{ form.email.label(style="color: #fff;") }}<br />
+        {{ form.email(class_="form-control", style="width: 100%; padding:
+        0.75em; border: none; border-radius: 4px; background: #3a2e5c; color:
+        #fff; font-size: 1em;") }}
+      </div>
+      <div style="margin-bottom: 0.75em">
+        {{ form.password.label(style="color: #fff;") }}<br />
+        {{ form.password(class_="form-control", style="width: 100%; padding:
+        0.75em; border: none; border-radius: 4px; background: #3a2e5c; color:
+        #fff; font-size: 1em;") }}
+      </div>
+      <div style="display: flex; gap: 1em; margin-top: 1em">
+        <button
+          type="button"
+          style="
+            flex: 1;
+            background: #22223b;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            padding: 0.75em;
+            font-size: 1em;
+          "
+        >
+          Forgot Password
+        </button>
+        {{ form.submit(class_="btn btn-danger", style="flex: 1; background:
+        #e53935; color: #fff; border: none; border-radius: 4px; padding: 0.75em;
+        font-size: 1em;") }}
+      </div>
+    </form>
+  </div>
+</div>
+{% if referral_link and current_user.is_authenticated %}
+<div
+  style="
+    max-width: 400px;
+    margin: 2em auto 0 auto;
+    background: #22223b;
+    border-radius: 12px;
+    color: #fff;
+    padding: 1.5em;
+    text-align: center;
+  "
+>
+  <h3 style="color: #ffd600; font-size: 1.1em; margin-bottom: 1em">
+    Tu enlace de referido
+  </h3>
+  <div
+    style="
+      background: #fff;
+      color: #22223b;
+      border-radius: 6px;
+      padding: 0.75em 1em;
+      font-size: 1em;
+      word-break: break-all;
+      margin-bottom: 1em;
+    "
+  >
+    {{ referral_link }}
+  </div>
+  <button
+    onclick="navigator.clipboard.writeText('{{ referral_link }}')"
+    style="
+      background: #4fc3f7;
+      color: #22223b;
+      border: none;
+      border-radius: 4px;
+      padding: 0.5em 1.2em;
+      font-weight: bold;
+      cursor: pointer;
+    "
+  >
+    Copiar enlace
+  </button>
+</div>
+{% endif %} {% if show_modal %}
+<div
+  id="register-success-modal"
+  style="
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+  "
+>
+  <div
+    style="
+      background: #fff;
+      border-radius: 12px;
+      padding: 2em;
+      max-width: 350px;
+      text-align: center;
+      box-shadow: 0 2px 16px rgba(0, 0, 0, 0.18);
+    "
+  >
+    <h2 style="color: #22223b; margin-bottom: 1em">¡Registro exitoso!</h2>
+    <p style="margin-bottom: 1em">
+      Te has registrado correctamente. Ahora puedes iniciar sesión.
+    </p>
+    <div
+      style="
+        background: #22223b;
+        color: #fff;
+        border-radius: 6px;
+        padding: 0.75em 1em;
+        font-size: 1em;
+        word-break: break-all;
+        margin-bottom: 1em;
+      "
+    >
+      <div style="margin-bottom: 0.5em; color: #ffd600; font-weight: bold">
+        Tu enlace de referido
+      </div>
+      <div
+        style="
+          background: #fff;
+          color: #22223b;
+          border-radius: 6px;
+          padding: 0.5em;
+          margin-bottom: 0.5em;
+        "
+      >
+        {{ referral_link }}
+      </div>
+      <button
+        onclick="navigator.clipboard.writeText('{{ referral_link }}')"
+        style="
+          background: #4fc3f7;
+          color: #22223b;
+          border: none;
+          border-radius: 4px;
+          padding: 0.5em 1.2em;
+          font-weight: bold;
+          cursor: pointer;
+        "
+      >
+        Copiar enlace
+      </button>
+    </div>
+    <button
+      onclick="document.getElementById('register-success-modal').style.display='none'"
+      style="
+        background: #e53935;
+        color: #fff;
+        border: none;
+        border-radius: 4px;
+        padding: 0.75em 1.5em;
+        font-size: 1em;
+      "
+    >
+      Cerrar
+    </button>
+  </div>
+</div>
+{% endif %}
+<div
+  style="
+    max-width: 400px;
+    margin: 2em auto 0 auto;
+    background: #3a2e5c;
+    border-radius: 12px;
+    color: #fff;
+    padding: 1.5em;
+  "
+>
+  <h3
+    style="
+      color: #4fc3f7;
+      font-size: 1.2em;
+      margin-bottom: 1em;
+      display: flex;
+      align-items: center;
+    "
+  >
+    <span style="font-size: 1.3em; margin-right: 0.5em">💡</span>¿Cómo iniciar
+    sesión?
+  </h3>
+  <ol style="margin-left: 1em">
+    <li>Ingresa tu email registrado</li>
+    <li>Escribe tu contraseña</li>
+    <li>Haz clic en "Login" para acceder</li>
+  </ol>
+</div>
+{% endblock %}
+
+<style>
+  body {
+    background: radial-gradient(
+      circle at 50% 30%,
+      #5a2ea6 0%,
+      #2d234d 100%
+    ) !important;
+  }
+  .alert {
+    margin-top: 1em;
+    padding: 0.75em;
+    border-radius: 4px;
+    color: #fff;
+    background: #dc3545;
+    text-align: center;
+  }
+  .alert.success {
+    background: #28a745;
+  }
+</style>

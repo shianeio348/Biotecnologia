@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="login-container">
+    <h2>🏆 Leaderboard</h2>
+    <p>Los usuarios con más puntos. ¡Sigue refiriendo para subir en la clasificación!</p>
+    <div class="overflow-auto">
+        <table>
+            <thead>
+                <tr>
+                    <th scope="col">#</th>
+                    <th scope="col">Usuario (Email)</th>
+                    <th scope="col">Puntos</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for user in users %}
+                <tr>
+                    <th scope="row">{{ loop.index }}</th>
+                    <td>{{ user.email[:3] }}...{{ user.email.split('@')[1] }}</td>
+                    <td>{{ user.points }}</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="3">Todavía no hay usuarios en la clasificación. ¡Sé el primero!</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

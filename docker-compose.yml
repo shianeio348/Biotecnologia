@@ -1,0 +1,71 @@
+version: '3.8' # O la versión más reciente que prefieras
+
+# services:
+#   flaskapp:
+#     image: flaskapp:latest
+#     # container_name: flaskapp # Esto es opcional, Docker Compose ya le da un nombre
+#     ports:
+#       - "5020:5000"
+
+#     volumes:
+#       - ./src:/app
+
+#     environment:
+#       SECRET_KEY: "******" # Reemplaza esto con tu clave secreta real
+#       ENVIRONMENT: "production"
+#     restart: always # Opcional: Para que el contenedor se reinicie automáticamente si falla
+
+#   db:
+#     image: mariadb
+#     volumes:
+#       - ./mysql_data:/var/lib/mysql    
+#     restart: always
+#     environment:
+#       MYSQL_ROOT_PASSWORD: "Passws394kmvj2fk9wford1234"
+
+services:
+  db:
+    image: mariadb
+    container_name: db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: "Passws394kmvj2fk9wford1234"
+      MYSQL_DATABASE: referral_db
+      MYSQL_USER: user
+      MYSQL_PASSWORD: ws394kmvj2fk9wfo
+    volumes:
+      - ./mysql_data:/var/lib/mysql
+    networks:
+      - app-network
+
+  flaskapp:
+    image: flaskapp:latest
+    # build:
+      # context: ./src
+      # dockerfile: Dockerfile
+    container_name: flaskapp
+    ports:
+      - "5020:5000"
+    volumes:
+      - ./src:/app
+    environment:
+      SECRET_KEY: "your_secret_key_here" # Reemplaza esto con tu clave secreta real
+      DATABASE_URL: "mysql+pymysql://user:ws394kmvj2fk9wfo@db:3306/referral_db"
+      ENVIRONMENT: "production"
+    depends_on:
+      - db
+    restart: always
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge
+
+volumes:
+  db_data:
+
+
+
+
+
