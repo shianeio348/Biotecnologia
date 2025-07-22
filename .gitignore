@@ -5,7 +5,6 @@ backups/
 # Python
 
 venv/
-.env
 
 __pycache__/
 *.py[cod]
@@ -20,3 +19,4 @@ node_modules/
 dist/
 
 package-lock.json
+config.bat
